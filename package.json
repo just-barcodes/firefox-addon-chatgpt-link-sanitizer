@@ -27,9 +27,9 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.16.0",
-    "globals": "^17.14.0",
-    "prettier": "^3.10.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
     "selenium-webdriver": "^4.54.0",
-    "web-ext": "^10.8.0"
+    "web-ext": "^10.9.0"
   }
 }
