@@ -1,0 +1,16 @@
+{
+  "summary": {
+    "en-US": "Removes the utm_source=chatgpt.com tracking parameter that ChatGPT adds to outbound links, both when you open a link and when you copy it from the ChatGPT page."
+  },
+  "description": {
+    "en-US": "ChatGPT appends utm_source=chatgpt.com to the links it shows, which tells the destination site where you came from. This addon removes that one parameter. Other query parameters and the fragment are kept.\n\n**How it works**\n\n- A static declarativeNetRequest rule rewrites any page or frame navigation whose URL carries utm_source=chatgpt.com, before the request leaves the browser. This covers clicks in ChatGPT as well as links opened from anywhere else.\n- A content script that runs only on chatgpt.com rewrites link addresses in the page, so hovering, copying or dragging a link also gives a clean URL.\n\nNo background script, no runtime dependencies, no data collection.\n\n**Permissions**\n\n- Access your data for all websites: Firefox requires host access to a site before a declarativeNetRequest redirect rule can act on a navigation to it. The link can point to any site, so the rule needs access to all of them. The addon only removes the utm_source=chatgpt.com parameter and does not read or change page content outside chatgpt.com.\n- chatgpt.com: where the content script runs."
+  },
+  "categories": ["privacy-security"],
+  "homepage": {
+    "en-US": "https://github.com/just-barcodes/firefox-addon-chatgpt-link-sanitizer"
+  },
+  "version": {
+    "license": "MIT",
+    "approval_notes": "Source code: https://github.com/just-barcodes/firefox-addon-chatgpt-link-sanitizer\n\nThe package is the unmodified contents of src/ (no build step, no minification, no remote code).\n\nWhy <all_urls>: the extension uses declarativeNetRequestWithHostAccess, which only applies a redirect rule to requests whose URL the extension has host access to. The single static rule in rules.json strips utm_source=chatgpt.com from main_frame and sub_frame navigations to whatever site the link points to, so it needs access to all sites. The extension has no background script, makes no network requests of its own and collects no data.\n\nThe content script runs only on https://chatgpt.com/* and rewrites the href of links that carry utm_source=chatgpt.com."
+  }
+}

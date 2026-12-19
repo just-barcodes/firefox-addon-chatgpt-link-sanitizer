@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "ChatGPT Link Sanitizer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Removes the utm_source=chatgpt.com tracking parameter ChatGPT adds to links.",
   "homepage_url": "https://github.com/just-barcodes/firefox-addon-chatgpt-link-sanitizer",
   "icons": {

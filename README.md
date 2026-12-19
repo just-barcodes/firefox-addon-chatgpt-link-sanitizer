@@ -48,11 +48,15 @@ runner image.
 2. Tag and push: `git tag vX.Y.Z && git push origin vX.Y.Z`.
 
 The release workflow verifies the tag matches the manifest version, runs the full check suite,
-signs the package through addons.mozilla.org (unlisted channel) and publishes a GitHub release
-with the signed `.xpi`. It needs the repository secrets `AMO_JWT_ISSUER` and `AMO_JWT_SECRET`
+submits the package to addons.mozilla.org (listed channel, listing details from
+`amo-metadata.json`) and publishes a GitHub release with the changelog notes. It does not wait for
+AMO review: AMO signs and publishes the version once it is approved, so the release has no `.xpi`
+attached. It needs the repository secrets `AMO_JWT_ISSUER` and `AMO_JWT_SECRET`
 from the [AMO API keys page](https://addons.mozilla.org/developers/addon/api/key/). Running the
-workflow manually performs a dry run without signing or publishing.
+workflow manually performs a dry run without submitting or publishing.
 
 ## Installing
 
-Download the `.xpi` from the latest GitHub release and open it in Firefox or Zen.
+Install the addon from addons.mozilla.org once the listing is approved. The self-distributed
+0.1.0 `.xpi` remains attached to its GitHub release; Firefox updates it to the listed version
+from AMO.
