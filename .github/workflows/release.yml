@@ -1,8 +1,10 @@
 name: Release
 
-# Tag push (vX.Y.Z): verify, sign through AMO (unlisted) and publish a GitHub
-# release with the signed .xpi. Manual dispatch runs the same steps without
-# signing or publishing, as a dry run.
+# Tag push (vX.Y.Z): verify, submit to AMO (listed channel, listing details
+# from amo-metadata.json) and publish a GitHub release with the changelog
+# notes. Listed versions are signed only after AMO review, so the workflow does
+# not wait for approval and the release has no .xpi attached. Manual dispatch
+# runs the same steps without submitting or publishing, as a dry run.
 
 on:
   push:
@@ -57,15 +59,15 @@ jobs:
           fi
           cat release-notes.md
 
-      - name: Sign through AMO (unlisted channel)
+      - name: Submit to AMO (listed channel)
         if: github.ref_type == 'tag'
         env:
           WEB_EXT_API_KEY: ${{ secrets.AMO_JWT_ISSUER }}
           WEB_EXT_API_SECRET: ${{ secrets.AMO_JWT_SECRET }}
-        run: npx web-ext sign --source-dir src --artifacts-dir dist --channel unlisted
+        run: npx web-ext sign --source-dir src --artifacts-dir dist --channel listed --amo-metadata amo-metadata.json --approval-timeout 0
 
       - name: Publish GitHub release
         if: github.ref_type == 'tag'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release create "$GITHUB_REF_NAME" dist/*.xpi --title "$GITHUB_REF_NAME" --notes-file release-notes.md
+        run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file release-notes.md
